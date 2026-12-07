@@ -16,6 +16,13 @@ follows:
    minor and patch releases. They're also made to fix bugs and add features to
    the build infrastructure.
 
+## v1.36.0
+
+This is a major Buildroot update to 2026.11.
+
+* Package updates
+  * [Buildroot 2026.11](https://lore.kernel.org/buildroot/877bhqpev7.fsf@dell.be.48ers.dk/T/)
+
 ## v1.35.5
 
 This is a security and bug fix release.
