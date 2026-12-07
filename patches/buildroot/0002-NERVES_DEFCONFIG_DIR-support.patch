@@ -1,4 +1,4 @@
-From a757d35b7b857ec7a6715e4cb96a69d1ed49cc0d Mon Sep 17 00:00:00 2001
+From 44c673a69f5eaf32f24fdf916b420065820198b1 Mon Sep 17 00:00:00 2001
 From: Frank Hunleth <fhunleth@troodon-software.com>
 Date: Mon, 15 Feb 2016 10:21:17 -0500
 Subject: [PATCH] NERVES_DEFCONFIG_DIR support
@@ -8,7 +8,7 @@ Subject: [PATCH] NERVES_DEFCONFIG_DIR support
  1 file changed, 21 insertions(+)
 
 diff --git a/Makefile b/Makefile
-index 36fbd7b3e7..8edc03e7a5 100644
+index cfbd30399a..c0009acd3b 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -198,6 +198,26 @@ endif
@@ -38,7 +38,7 @@ index 36fbd7b3e7..8edc03e7a5 100644
  # To make sure that the environment variable overrides the .config option,
  # set this before including .config.
  ifneq ($(BR2_DL_DIR),)
-@@ -1004,6 +1024,7 @@ COMMON_CONFIG_ENV = \
+@@ -997,6 +1017,7 @@ COMMON_CONFIG_ENV = \
  	KCONFIG_AUTOHEADER=$(BUILD_DIR)/buildroot-config/autoconf.h \
  	KCONFIG_TRISTATE=$(BUILD_DIR)/buildroot-config/tristate.config \
  	BR2_CONFIG=$(BR2_CONFIG) \

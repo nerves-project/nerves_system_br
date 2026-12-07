@@ -1,4 +1,4 @@
-From cc311f29d5f4698cf86abe601a1d25b2fd6646db Mon Sep 17 00:00:00 2001
+From 8b7c1cbdaadf28ba708e3e38b5fb102f517c36a6 Mon Sep 17 00:00:00 2001
 From: Frank Hunleth <fhunleth@troodon-software.com>
 Date: Wed, 11 Mar 2026 11:56:36 -0400
 Subject: [PATCH] mesa3d: force legacy flag to fix Cog
@@ -22,10 +22,10 @@ See https://github.com/Igalia/cog/issues/774
  1 file changed, 5 insertions(+)
 
 diff --git a/package/mesa3d/mesa3d.mk b/package/mesa3d/mesa3d.mk
-index 87c7f427e4..829099fab3 100644
+index 2796e9993a..df5a751f32 100644
 --- a/package/mesa3d/mesa3d.mk
 +++ b/package/mesa3d/mesa3d.mk
-@@ -308,6 +308,11 @@ else
+@@ -306,6 +306,11 @@ else
  MESA3D_CONF_OPTS += -Dzstd=disabled
  endif
  

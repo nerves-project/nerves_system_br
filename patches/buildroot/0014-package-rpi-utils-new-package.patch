@@ -1,4 +1,4 @@
-From db32758e7c1ca577e1de8f3f5b6f4169b2f57c89 Mon Sep 17 00:00:00 2001
+From 65e63a8dfb4a60862121b5d95597d36f7aeacc81 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ga=C3=ABl=20PORTAY?= <gael.portay@rtone.fr>
 Date: Thu, 15 May 2025 12:00:00 +0000
 Subject: [PATCH] package/rpi-utils: new package
@@ -26,10 +26,10 @@ Signed-off-by: Gaël PORTAY <gael.portay@rtone.fr>
  create mode 100644 package/rpi-utils/rpi-utils.mk
 
 diff --git a/package/Config.in b/package/Config.in
-index 4ccf4abdf3..0151bf5bcd 100644
+index 0d2d8c3a0e..801a5a8bd2 100644
 --- a/package/Config.in
 +++ b/package/Config.in
-@@ -455,6 +455,7 @@ menu "Firmware"
+@@ -458,6 +458,7 @@ menu "Firmware"
  	source "package/qoriq-restool/Config.in"
  	source "package/rcw-smarc-sal28/Config.in"
  	source "package/rpi-firmware/Config.in"

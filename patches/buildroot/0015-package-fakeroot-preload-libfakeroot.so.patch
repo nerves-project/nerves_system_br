@@ -1,4 +1,4 @@
-From 1af135908dc801f501f05f396b4762d86a88f014 Mon Sep 17 00:00:00 2001
+From 09d46abdd21854457798dd8a7d088ec5672fec5e Mon Sep 17 00:00:00 2001
 From: Ray Chang <ray@rclabs.org>
 Date: Wed, 23 Sep 2026 21:09:44 +1000
 Subject: [PATCH] package/fakeroot: preload libfakeroot.so
@@ -12,7 +12,7 @@ LD_LIBRARY_PATH on every command it runs.
 
 diff --git a/package/fakeroot/0001-fakeroot-preload-libfakeroot.patch b/package/fakeroot/0001-fakeroot-preload-libfakeroot.patch
 new file mode 100644
-index 0000000..7b91989
+index 0000000000..7b91989d8a
 --- /dev/null
 +++ b/package/fakeroot/0001-fakeroot-preload-libfakeroot.patch
 @@ -0,0 +1,53 @@
@@ -70,5 +70,5 @@ index 0000000..7b91989
 +2.55.0
 +
 -- 
-2.55.0
+2.53.0
 

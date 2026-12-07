@@ -1,4 +1,4 @@
-From 900a749b9e4e25318d169931887c3eb74af5c855 Mon Sep 17 00:00:00 2001
+From ee04bccaaf742ee86b20c00c1cffd90464ed4f3c Mon Sep 17 00:00:00 2001
 From: Frank Hunleth <fhunleth@troodon-software.com>
 Date: Thu, 30 May 2019 08:49:48 -0400
 Subject: [PATCH] Install Linux headers to staging
@@ -10,10 +10,10 @@ used that may not be available in the prebuilt toolchain.
  1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/linux/linux.mk b/linux/linux.mk
-index e3c89282fe..95be3e6e17 100644
+index 49325a3a07..f1751b32c1 100644
 --- a/linux/linux.mk
 +++ b/linux/linux.mk
-@@ -600,12 +600,22 @@ ifeq ($(BR2_STRIP_strip),y)
+@@ -604,12 +604,22 @@ ifeq ($(BR2_STRIP_strip),y)
  LINUX_MAKE_FLAGS += INSTALL_MOD_STRIP=1
  endif
  
