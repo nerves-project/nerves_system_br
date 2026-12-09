@@ -16,6 +16,18 @@ follows:
    minor and patch releases. They're also made to fix bugs and add features to
    the build infrastructure.
 
+## v1.36.1
+
+* Changes
+  * Don't install typer due to a new conflict with the Python typer library
+
+* Package updates
+  * rpicam-apps v1.15.0
+  * rpi-libcamera to v0.8.0+rpt20261104
+  * [Erlang/OTP 29.2](https://erlang.org/download/OTP-29.2.README.md)
+  * [Erlang/OTP 28.5.0.10](https://erlang.org/download/OTP-28.5.0.10.README.md)
+  * [Erlang/OTP 27.3.4.21](https://erlang.org/download/OTP-27.3.4.21.README.md)
+
 ## v1.36.0
 
 This is a major Buildroot update to 2026.11.
