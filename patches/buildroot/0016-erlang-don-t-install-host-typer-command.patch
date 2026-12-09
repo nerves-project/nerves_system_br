@@ -1,0 +1,26 @@
+From: Frank Hunleth <fhunleth@troodon-software.com>
+Subject: [PATCH] package/erlang: don't install the host typer command
+
+Erlang's typer command is not needed for building Nerves systems and
+conflicts with the command installed by host-python-typer. Keep Erlang's
+private copy, but omit the command from the public bin directory.
+---
+ package/erlang/erlang.mk | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/package/erlang/erlang.mk b/package/erlang/erlang.mk
+--- a/package/erlang/erlang.mk
++++ b/package/erlang/erlang.mk
+@@ -162,5 +162,12 @@ endef
+ ERLANG_POST_INSTALL_STAGING_HOOKS += ERLANG_REMOVE_STAGING_UNUSED
+ ERLANG_POST_INSTALL_TARGET_HOOKS += ERLANG_REMOVE_TARGET_UNUSED
+ 
++# Avoid a command-name collision with host-python-typer.
++define HOST_ERLANG_REMOVE_TYPER_COMMAND
++	$(SED) '/^ERL_BASE_PUB_FILES[[:space:]]*=/s/ typer / /' $(@D)/Makefile
++endef
++
++HOST_ERLANG_PRE_INSTALL_HOOKS += HOST_ERLANG_REMOVE_TYPER_COMMAND
++
+ $(eval $(autotools-package))
+ $(eval $(host-autotools-package))
