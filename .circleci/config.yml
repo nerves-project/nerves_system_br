@@ -124,8 +124,15 @@ jobs:
       - <<: *docker_env
       - <<: *docker_push_manifest
 
+  checks-passed:
+    docker:
+      - image: alpine:3
+    steps:
+      - run: echo "All checks passed"
+
 workflows:
   pipeline:
+    max_auto_reruns: 2
     jobs:
       - check-license:
           filters:
@@ -167,3 +174,6 @@ workflows:
           filters:
             tags:
               only: /.*/
+
+      - checks-passed:
+          requires: [check-license, lint, build_push_amd64, build_push_arm64, test_amd64, test_arm64, push_manifest]

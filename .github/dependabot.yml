@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: None
+#
+# SPDX-License-Identifier: CC0-1.0
+
+version: 2
+updates:
+- package-ecosystem: mix
+  directory: "/"
+  schedule:
+    interval: daily
+  cooldown:
+    default-days: 7
+  open-pull-requests-limit: 10
+  groups:
+    dev-dependencies:
+      dependency-type: development
+      update-types: [patch, minor]
+    patch-versions:
+      dependency-type: production
+      update-types: [patch]
+    minor-versions:
+      dependency-type: production
+      update-types: [minor]

@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: None
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# This workflow merges dependency update PRs whose changes CI fully tests:
+# Dependabot PRs that only change mix.lock, and Renovate PRs that only change
+# the CircleCI images in .circleci/config.yml. It runs on the commit status
+# CircleCI posts for its checks-passed job, which only runs after every other
+# job succeeds. PRs that change anything else are left for review.
+
+name: Automerge
+
+on: status
+
+permissions: {}
+
+jobs:
+  automerge:
+    if: >-
+      github.event.context == 'ci/circleci: checks-passed' &&
+      github.event.state == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge tested dependency updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.event.sha }}
+        run: |
+          prs=$(gh api "repos/$GH_REPO/commits/$SHA/pulls" --jq '.[] |
+            select(.state == "open" and .head.sha == env.SHA) |
+            "\(.number) \(.user.login)"')
+
+          while read -r -u 3 pr author; do
+            case "$author" in
+              "dependabot[bot]") allowed="mix.lock" ;;
+              "renovate[bot]") allowed=".circleci/config.yml" ;;
+              *) continue ;;
+            esac
+
+            files=$(gh api "repos/$GH_REPO/pulls/$pr/files" --jq '[.[].filename] | join(" ")')
+            if [ "$files" = "$allowed" ]; then
+              gh pr merge "$pr" --rebase --match-head-commit "$SHA"
+            else
+              echo "PR #$pr changes $files, so it needs a review"
+            fi
+          done 3<<< "$prs"
