@@ -15,7 +15,9 @@ jobs:
   update-erlang:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Configure git
         run: |
@@ -25,4 +27,8 @@ jobs:
       - name: Check for Erlang updates and open PR
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./support/update-erlang.sh --pr
+        # git gets the token from gh only in this step, so it is never saved
+        # in .git/config.
+        run: |
+          gh auth setup-git
+          ./support/update-erlang.sh --pr
