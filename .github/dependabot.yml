@@ -21,3 +21,12 @@ updates:
     minor-versions:
       dependency-type: production
       update-types: [minor]
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: weekly
+  cooldown:
+    default-days: 7
+  groups:
+    github-actions:
+      update-types: [minor, patch]
