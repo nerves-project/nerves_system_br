@@ -9,7 +9,7 @@ defmodule Nerves.System.BR.Mixfile do
     [
       app: :nerves_system_br,
       version: @version,
-      elixir: "~> 1.2",
+      elixir: "~> 1.17",
       description: description(),
       package: package(),
       compilers: [:app],
