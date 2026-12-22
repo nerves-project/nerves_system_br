@@ -11,6 +11,17 @@ export NERVES_DEFCONFIG_DIR
 # Pull in any configuration-specific packages
 -include $(NERVES_DEFCONFIG_DIR)/external.mk
 
+# Versions that anything built for this system has to match. They come from
+# the configuration, so check them now instead of at the end of the build.
+ifeq ($(BR2_PACKAGE_ERLANG),y)
+ifeq ($(ERLANG_ERTS_VSN),)
+$(error ERLANG_ERTS_VSN isn't set for Erlang/OTP $(ERLANG_VERSION). See patches/buildroot/*-erlang-support-OTP-*.patch)
+endif
+endif
+export NERVES_OTP_VERSION = $(ERLANG_VERSION)
+export NERVES_ERTS_VERSION = $(ERLANG_ERTS_VSN)
+export NERVES_LINUX_DIR = $(LINUX_DIR)
+
 # Create a Nerves system tarball for use with the Elixir-based Nerves tooling
 NERVES_ARTIFACT_NAME ?= $(BR2_NERVES_SYSTEM_NAME)
 system:
