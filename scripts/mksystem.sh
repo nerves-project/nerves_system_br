@@ -86,7 +86,9 @@ cp "$BASE_DIR/.config" "$WORK_DIR/$ARCHIVE_NAME"
 cp -R "$BASE_DIR/images" "$WORK_DIR/$ARCHIVE_NAME"
 cp -HR "$BASE_DIR/staging" "$WORK_DIR/$ARCHIVE_NAME"
 
-# Copy SBOM information if generated
+# Copy the CycloneDX SBOM from the system target, and pkg-stats and
+# legal-info if they were generated
+cp "$BASE_DIR/sbom.cdx.json" "$WORK_DIR/$ARCHIVE_NAME"
 if [[ -e "$BASE_DIR/pkg-stats.json" ]]; then
     cp "$BASE_DIR/pkg-stats.json" "$WORK_DIR/$ARCHIVE_NAME"
     cp "$BASE_DIR/pkg-stats.html" "$WORK_DIR/$ARCHIVE_NAME"

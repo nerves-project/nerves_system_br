@@ -11,20 +11,44 @@ export NERVES_DEFCONFIG_DIR
 # Pull in any configuration-specific packages
 -include $(NERVES_DEFCONFIG_DIR)/external.mk
 
-# Versions that anything built for this system has to match. They come from
-# the configuration, so check them now instead of at the end of the build.
+# Fail now instead of at the end of the build if the Erlang package doesn't
+# know the ERTS version. post-build.sh and the SBOM record it.
 ifeq ($(BR2_PACKAGE_ERLANG),y)
 ifeq ($(ERLANG_ERTS_VSN),)
 $(error ERLANG_ERTS_VSN isn't set for Erlang/OTP $(ERLANG_VERSION). See patches/buildroot/*-erlang-support-OTP-*.patch)
 endif
-endif
 export NERVES_OTP_VERSION = $(ERLANG_VERSION)
 export NERVES_ERTS_VERSION = $(ERLANG_ERTS_VSN)
+endif
 export NERVES_LINUX_DIR = $(LINUX_DIR)
 
-# Create a Nerves system tarball for use with the Elixir-based Nerves tooling
+# Add nerves: properties to Buildroot's CycloneDX SBOM. Other tools read them,
+# such as nerves:otp_version, so don't rename them.
+NERVES_SBOM_PROPERTIES = \
+	--arg nerves_system_br_version $(shell cat $(BR2_EXTERNAL_NERVES_PATH)/VERSION) \
+	--arg buildroot_version $(BR2_VERSION)
+ifeq ($(BR2_PACKAGE_ERLANG),y)
+NERVES_SBOM_PROPERTIES += \
+	--arg otp_version $(NERVES_OTP_VERSION) \
+	--arg erts_version $(NERVES_ERTS_VERSION)
+endif
+ifeq ($(BR2_LINUX_KERNEL),y)
+NERVES_SBOM_PROPERTIES += --rawfile linux_version $(LINUX_DIR)/include/config/kernel.release
+endif
+
+# Create a Nerves system tarball for use with the Elixir-based Nerves tooling.
+# generate-cyclonedx downloads the SPDX license schema into $(DL_DIR)/cyclonedx
+# the first time it runs.
 NERVES_ARTIFACT_NAME ?= $(BR2_NERVES_SYSTEM_NAME)
-system:
+system: host-jq
+	$(MAKE1) -s $(EXTRAMAKEARGS) --no-print-directory show-info > $(BUILD_DIR)/show-info.json
+	BR2_DL_DIR=$(DL_DIR) $(TOPDIR)/utils/generate-cyclonedx -i $(BUILD_DIR)/show-info.json \
+		-o $(BUILD_DIR)/generate-cyclonedx.json \
+		--project-name $(call qstrip,$(BR2_NERVES_SYSTEM_NAME)) \
+		--project-version $(shell cat $(NERVES_DEFCONFIG_DIR)/VERSION)
+	$(HOST_DIR)/bin/jq $(NERVES_SBOM_PROPERTIES) \
+		'.metadata.properties += ($$ARGS.named | to_entries | map({name: ("nerves:" + .key), value: (.value | rtrimstr("\n"))}))' \
+		$(BUILD_DIR)/generate-cyclonedx.json > $(BASE_DIR)/sbom.cdx.json
 	$(BR2_EXTERNAL_NERVES_PATH)/scripts/mksystem.sh $(NERVES_ARTIFACT_NAME)
 
 # It is common task to copy files to the images directory
